@@ -1,0 +1,258 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Brand rules extension block (io.github.cbevss.brand)",
+  "type": "object",
+  "required": [
+    "name",
+    "palette"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "ref": {
+      "type": "string",
+      "pattern": "^(\\{[^{}]+\\}|#[0-9a-fA-F]{6})$"
+    },
+    "tokenRef": {
+      "type": "string",
+      "pattern": "^\\{[^{}]+\\}$"
+    },
+    "refs": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/ref"
+      }
+    }
+  },
+  "properties": {
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "palette": {
+      "type": "object",
+      "required": [
+        "colours"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "colours": {
+          "$ref": "#/$defs/refs",
+          "minItems": 1
+        },
+        "mixes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/refs",
+            "minItems": 2,
+            "maxItems": 2
+          }
+        },
+        "tolerance": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "warn": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "maxOffShare": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "maxShare": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          }
+        }
+      }
+    },
+    "contrastPairs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "foreground",
+          "background"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "foreground": {
+            "$ref": "#/$defs/ref"
+          },
+          "background": {
+            "$ref": "#/$defs/ref"
+          },
+          "min": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 21
+          }
+        }
+      }
+    },
+    "logo": {
+      "type": "object",
+      "required": [
+        "aspectRatio",
+        "clearSpace",
+        "minHeight"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "aspectRatio": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "aspectTolerance": {
+          "type": "number",
+          "minimum": 0
+        },
+        "clearSpace": {
+          "type": "object",
+          "required": [
+            "ofLogoHeight"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "ofLogoHeight": {
+              "type": "number",
+              "minimum": 0
+            }
+          }
+        },
+        "minHeight": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": false,
+          "properties": {
+            "pixels": {
+              "type": "number",
+              "minimum": 0
+            },
+            "ofShortEdge": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
+          }
+        },
+        "safeMargin": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 0.5
+        },
+        "minContrast": {
+          "type": "number",
+          "minimum": 1,
+          "maximum": 21
+        },
+        "colours": {
+          "$ref": "#/$defs/refs"
+        },
+        "positions": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "centre",
+              "top-left",
+              "top-centre",
+              "top-right",
+              "centre-left",
+              "centre-right",
+              "bottom-left",
+              "bottom-centre",
+              "bottom-right"
+            ]
+          }
+        }
+      }
+    },
+    "motion": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "durations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/tokenRef"
+          }
+        },
+        "easings": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/tokenRef"
+          }
+        },
+        "durationToleranceMs": {
+          "type": "number",
+          "minimum": 0
+        }
+      }
+    },
+    "voice": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "bannedTerms": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "spelling": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "maxWordsPerSuper": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "maxExclamations": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "allowAllCaps": {
+          "type": "boolean"
+        }
+      }
+    },
+    "consistency": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "endCardSeconds": {
+          "type": "object",
+          "required": [
+            "min",
+            "max"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "min": {
+              "type": "number",
+              "minimum": 0
+            },
+            "max": {
+              "type": "number",
+              "minimum": 0
+            }
+          }
+        },
+        "logoHeightSpread": {
+          "type": "number",
+          "minimum": 0
+        },
+        "maxColourDrift": {
+          "type": "number",
+          "minimum": 0
+        }
+      }
+    }
+  }
+}

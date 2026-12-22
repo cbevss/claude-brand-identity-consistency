@@ -1,0 +1,9 @@
+{
+  "fps": 30,
+  "motion": [
+    {"name": "lamp rise", "kind": "enter", "frames": 24, "delay": 0, "easing": "motion.ease.enter"},
+    {"name": "headline in", "kind": "enter", "frames": 12, "delay": 6, "easing": "motion.ease.enter"},
+    {"name": "accent wipe", "kind": "move", "frames": 12, "delay": 12, "easing": "motion.ease.move"}
+  ],
+  "supers": ["Light that waits up"]
+}

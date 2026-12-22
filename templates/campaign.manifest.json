@@ -1,0 +1,70 @@
+{
+  "campaign": "Nimbrel autumn lamps",
+  "tokens": "brand.tokens.json",
+  "deliverables": [
+    {
+      "id": "16x9",
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "endCardSeconds": 2.0,
+      "supers": [
+        "Light that waits up"
+      ],
+      "motion": [
+        {
+          "name": "headline in",
+          "kind": "enter",
+          "frames": 12,
+          "easing": "motion.ease.enter"
+        }
+      ],
+      "frames": [
+        {
+          "file": "stills/16x9_super.png",
+          "role": "super",
+          "mask": "mattes/16x9_super_graphics.png"
+        },
+        {
+          "file": "stills/16x9_end.png",
+          "role": "endcard",
+          "logo": {
+            "matte": "mattes/16x9_end_logo.png"
+          },
+          "others": "mattes/16x9_end_others.png"
+        }
+      ]
+    },
+    {
+      "id": "9x16",
+      "width": 1080,
+      "height": 1920,
+      "fps": 30,
+      "endCardSeconds": 2.0,
+      "supers": [
+        "Light that waits up"
+      ],
+      "motion": [],
+      "frames": [
+        {
+          "file": "stills/9x16_end.png",
+          "role": "endcard",
+          "logo": {
+            "template": "logo.png"
+          },
+          "otherBoxes": [
+            {
+              "name": "legal line",
+              "box": [
+                240,
+                1780,
+                600,
+                40
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

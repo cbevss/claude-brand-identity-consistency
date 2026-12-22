@@ -1,0 +1,32 @@
+{
+  "fps": 30,
+  "motion": [
+    {
+      "name": "headline in",
+      "kind": "enter",
+      "frames": 12,
+      "easing": "motion.ease.enter"
+    },
+    {
+      "name": "headline out",
+      "kind": "exit",
+      "ms": 200,
+      "easing": [
+        0.7,
+        0,
+        0.84,
+        0
+      ]
+    },
+    {
+      "name": "accent wipe",
+      "kind": "move",
+      "frames": 24,
+      "easing": "motion.ease.move"
+    }
+  ],
+  "supers": [
+    "Light that waits up",
+    "Nimbrel"
+  ]
+}

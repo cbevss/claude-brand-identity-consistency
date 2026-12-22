@@ -1,0 +1,316 @@
+{
+  "$description": "Nimbrel, a fictional lamp maker used by the examples. Sizes are for a 1080 px short edge.",
+  "color": {
+    "$type": "color",
+    "ink": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.078431,
+          0.133333,
+          0.168627
+        ],
+        "hex": "#14222b"
+      }
+    },
+    "paper": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.956863,
+          0.937255,
+          0.901961
+        ],
+        "hex": "#f4efe6"
+      }
+    },
+    "tide": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.121569,
+          0.435294,
+          0.545098
+        ],
+        "hex": "#1f6f8b"
+      }
+    },
+    "ember": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.886275,
+          0.341176,
+          0.298039
+        ],
+        "hex": "#e2574c"
+      }
+    },
+    "sand": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.85098,
+          0.780392,
+          0.639216
+        ],
+        "hex": "#d9c7a3"
+      }
+    },
+    "background": {
+      "$value": "{color.ink}"
+    },
+    "text": {
+      "$value": "{color.paper}"
+    },
+    "accent": {
+      "$value": "{color.ember}"
+    }
+  },
+  "font": {
+    "family": {
+      "$type": "fontFamily",
+      "display": {
+        "$value": [
+          "Georgia",
+          "Times New Roman",
+          "serif"
+        ]
+      },
+      "body": {
+        "$value": [
+          "Arial",
+          "Helvetica",
+          "sans-serif"
+        ]
+      }
+    },
+    "weight": {
+      "$type": "fontWeight",
+      "regular": {
+        "$value": 400
+      },
+      "strong": {
+        "$value": "bold"
+      }
+    }
+  },
+  "type": {
+    "$type": "typography",
+    "headline": {
+      "$value": {
+        "fontFamily": "{font.family.display}",
+        "fontSize": {
+          "value": 96,
+          "unit": "px"
+        },
+        "fontWeight": "{font.weight.strong}",
+        "letterSpacing": {
+          "value": 0,
+          "unit": "px"
+        },
+        "lineHeight": 1.1
+      }
+    },
+    "super": {
+      "$value": {
+        "fontFamily": "{font.family.body}",
+        "fontSize": {
+          "value": 54,
+          "unit": "px"
+        },
+        "fontWeight": "{font.weight.regular}",
+        "letterSpacing": {
+          "value": 0,
+          "unit": "px"
+        },
+        "lineHeight": 1.25
+      }
+    },
+    "legal": {
+      "$value": {
+        "fontFamily": "{font.family.body}",
+        "fontSize": {
+          "value": 28,
+          "unit": "px"
+        },
+        "fontWeight": "{font.weight.regular}",
+        "letterSpacing": {
+          "value": 0,
+          "unit": "px"
+        },
+        "lineHeight": 1.3
+      }
+    }
+  },
+  "motion": {
+    "duration": {
+      "$type": "duration",
+      "quick": {
+        "$value": {
+          "value": 200,
+          "unit": "ms"
+        }
+      },
+      "base": {
+        "$value": {
+          "value": 400,
+          "unit": "ms"
+        }
+      },
+      "slow": {
+        "$value": {
+          "value": 800,
+          "unit": "ms"
+        }
+      }
+    },
+    "ease": {
+      "$type": "cubicBezier",
+      "enter": {
+        "$value": [
+          0.16,
+          1,
+          0.3,
+          1
+        ]
+      },
+      "exit": {
+        "$value": [
+          0.7,
+          0,
+          0.84,
+          0
+        ]
+      },
+      "move": {
+        "$value": [
+          0.65,
+          0,
+          0.35,
+          1
+        ]
+      }
+    }
+  },
+  "$extensions": {
+    "io.github.cbevss.brand": {
+      "name": "Nimbrel",
+      "palette": {
+        "colours": [
+          "{color.ink}",
+          "{color.paper}",
+          "{color.tide}",
+          "{color.ember}",
+          "{color.sand}"
+        ],
+        "mixes": [
+          [
+            "{color.ink}",
+            "{color.paper}"
+          ],
+          [
+            "{color.ink}",
+            "{color.tide}"
+          ],
+          [
+            "{color.ink}",
+            "{color.ember}"
+          ],
+          [
+            "{color.ink}",
+            "{color.sand}"
+          ],
+          [
+            "{color.tide}",
+            "{color.paper}"
+          ],
+          [
+            "{color.ember}",
+            "{color.paper}"
+          ]
+        ],
+        "tolerance": 2.0,
+        "warn": 5.0,
+        "maxOffShare": 0.01,
+        "maxShare": {
+          "{color.ember}": 0.15
+        }
+      },
+      "contrastPairs": [
+        {
+          "foreground": "{color.text}",
+          "background": "{color.background}",
+          "min": 7
+        },
+        {
+          "foreground": "{color.paper}",
+          "background": "{color.tide}",
+          "min": 4.5
+        },
+        {
+          "foreground": "{color.ink}",
+          "background": "{color.sand}",
+          "min": 7
+        }
+      ],
+      "logo": {
+        "aspectRatio": 4.0,
+        "aspectTolerance": 0.02,
+        "clearSpace": {
+          "ofLogoHeight": 0.5
+        },
+        "minHeight": {
+          "pixels": 48,
+          "ofShortEdge": 0.05
+        },
+        "safeMargin": 0.05,
+        "minContrast": 3.0,
+        "colours": [
+          "{color.paper}",
+          "{color.ink}"
+        ],
+        "positions": [
+          "bottom-centre",
+          "centre",
+          "top-left"
+        ]
+      },
+      "motion": {
+        "durations": [
+          "{motion.duration.quick}",
+          "{motion.duration.base}",
+          "{motion.duration.slow}"
+        ],
+        "easings": [
+          "{motion.ease.enter}",
+          "{motion.ease.exit}",
+          "{motion.ease.move}"
+        ],
+        "durationToleranceMs": 34
+      },
+      "voice": {
+        "bannedTerms": [
+          "best ever",
+          "revolutionary",
+          "guaranteed",
+          "cheap"
+        ],
+        "spelling": [
+          "Nimbrel"
+        ],
+        "maxWordsPerSuper": 7,
+        "maxExclamations": 0,
+        "allowAllCaps": false
+      },
+      "consistency": {
+        "endCardSeconds": {
+          "min": 1.5,
+          "max": 3.0
+        },
+        "logoHeightSpread": 0.25,
+        "maxColourDrift": 2.0
+      }
+    }
+  }
+}
